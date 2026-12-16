@@ -1,14 +1,14 @@
 # ts-cast &middot; API Specification
 
-Runtime type checking for Typescript and JavaScript projects.
+Runtime type checking for TypeScript and JavaScript projects.
 
-## Refernce
+## Reference
 
 1. [Type Checking Engine](./1-engine.md)
    1. [CasterFn&lt;T&gt; <sup>`type`</sup>](./1-engine.md#1-caster-fn)
    2. [Caster&lt;T&gt; <sup>`type`</sup>](./1-engine.md#2-caster)
    3. [casterApi&lt;T&gt; <sup>`fn`</sup>](./1-engine.md#3-caster-api)
-   4. [createCaster&lt;T&gt; <sup>`fn`</sup>](./1-engine.md#4-create-cater)
+   4. [createCaster&lt;T&gt; <sup>`fn`</sup>](./1-engine.md#4-create-caster)
    5. [validate <sup>`fn`</sup>](./1-engine.md#5-validate)
 
 2. [Primitive Type Casters](./2-types.md#1-primitives)
@@ -19,11 +19,11 @@ Runtime type checking for Typescript and JavaScript projects.
    5. [text.integer](./2-types.md#1-5-text.integer)
    6. [text.number](./2-types.md#1-6-text.number)
 
-3. [Literal Types Casters](./2-types.md#2-literals)
+3. [Literal Type Casters](./2-types.md#2-literals)
    1. [value](./2-types.md#2-1-value)
    2. [values](./2-types.md#2-2-values)
 
-4. [Special Types Casters](./2-types.md#3-special)
+4. [Special Type Casters](./2-types.md#3-special)
    1. [any](./2-types.md#3-1-any)
    2. [nil](./2-types.md#3-2-nil)
    3. [undef](./2-types.md#3-3-undef)
@@ -50,20 +50,23 @@ Runtime type checking for Typescript and JavaScript projects.
    7. [not <sup>`fn`</sup>](./4-restrictions.md#1-7-not)
 
 9. [Predicates](./4-restrictions.md#2-predicates)
-   1.  [greaterThen (gt)](./4-restrictions.md#2-1-gt)
-   2.  [lessThen (lt)](./4-restrictions.md#2-2-lt)
-   3.  [notGreaterThen (gte)](./4-restrictions.md#2-3-gte)
-   4.  [notLessThen (lte)](./4-restrictions.md#2-4-lte)
-   5.  [nonEmpty](./4-restrictions.md#2-5-notempty)
-   6.  [longerThen (length.gt)](./4-restrictions.md#2-6-length-gt)
-   7.  [shorterThen (length.lt)](./4-restrictions.md#2-7-length-lt)
-   8.  [notLongerThen (length.lte)](./4-restrictions.md#2-8-length-lte)
-   9.  [notShorterThen (length.gte)](./4-restrictions.md#2-9-length-gte)
+   1. [greaterThen (gt)](./4-restrictions.md#2-1-gt)
+   2. [lessThen (lt)](./4-restrictions.md#2-2-lt)
+   3. [notGreaterThen (gte)](./4-restrictions.md#2-3-gte)
+   4. [notLessThen (lte)](./4-restrictions.md#2-4-lte)
+   5. [nonEmpty](./4-restrictions.md#2-5-notempty)
+   6. [longerThen (length.gt)](./4-restrictions.md#2-6-length-gt)
+   7. [shorterThen (length.lt)](./4-restrictions.md#2-7-length-lt)
+   8. [notLongerThen (length.lte)](./4-restrictions.md#2-8-length-lte)
+   9. [notShorterThen (length.gte)](./4-restrictions.md#2-9-length-gte)
    10. [matching](./4-restrictions.md#2-10-matching)
    11. [notEqual (ne)](./4-restrictions.md#2-11-ne)
 
-## How To
-   1. [Create Custom Types](./5-custom-types.md)
-   2. [Cast to Either&lt;\*, T&gt; and Validation&lt;\*, T&gt;](./6-monadic-caster.md)
-   3. [Node: Express Example](./7-node-express.md)
-   4. [Browser: Fetch Example](./8-browser-fetch.md)
+## How-to Guides
+
+The following guides are not yet available:
+
+1. Create Custom Types
+2. Cast to `Either<*, T>` and `Validation<*, T>`
+3. Node: Express Example
+4. Browser: Fetch Example
