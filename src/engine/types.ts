@@ -57,6 +57,8 @@ export interface Caster<T> extends CasterFn<T> {
   toBe(predicate: (value: T) => boolean, typeName?: string): Caster<T>;
 }
 
+export type CasterOrNever<T> = [T] extends [never] ? CasterFn<never> : Caster<T>;
+
 export interface StructCaster<S extends Record<string|symbol, any>> extends Caster<S> {
   partial: Caster<Partial<S>>
 }

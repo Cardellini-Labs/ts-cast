@@ -1,6 +1,7 @@
 import { createCaster } from '../engine';
 import { isAnObj } from '../engine/guards';
-import { Caster, CasterFn, ErrorReporter } from '../engine/types';
+import { CasterFn, CasterOrNever, ErrorReporter } from '../engine/types';
+import { never } from './never';
 
 const prodTypeName = (schema: CasterFn<any>[]) => schema.map(caster => caster.name).join(' & ');
 
@@ -19,7 +20,9 @@ type Merge<T extends any[]> = T extends [infer A, ...infer B]
   ? A & Merge<B>
   : unknown;
 
-export const allOf = <T extends any[]>(...schema: CasterTuple<T>): Caster<Merge<T>> =>
-  createCaster(prodTypeName(schema), isAnObj, mergeStructs(schema)) as any;
+export const allOf = <T extends any[]>(...schema: CasterTuple<T>): CasterOrNever<Merge<T>> =>
+  (schema.includes(never)
+    ? never
+    : createCaster(prodTypeName(schema), isAnObj, mergeStructs(schema))) as any;
 
 export const prod = allOf;

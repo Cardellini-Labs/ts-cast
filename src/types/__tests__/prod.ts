@@ -1,5 +1,6 @@
+import { Expect, Equal } from '@type-challenges/utils';
 import {
-  allOf, struct, record, number, string,
+  allOf, prod, never, struct, record, number, string, CasterFn,
 } from '../..';
 import { any } from '../any';
 
@@ -27,6 +28,47 @@ describe('prod', () => {
 
   it('GeoExt.name = Record<string, any> & Point & Address', () => {
     expect(GeoExt.name).toBe('Record<string, any> & Point & Address');
+  });
+
+  describe('::never', () => {
+    it.each([
+      ['allOf', allOf],
+      ['prod', prod],
+    ] as const)('%s returns never regardless of its position', (name, product) => {
+      expect(product(never, Point)).toBe(never);
+      expect(product(Point, never, Address)).toBe(never);
+      expect(product(Point, never)).toBe(never);
+      expect(product(never, never)).toBe(never);
+      expect(product(Point, product(Address, never))).toBe(never);
+    });
+
+    it('fails without evaluating the other casters', () => {
+      const pointSpy = jest.fn(Point);
+      const Impossible = prod(pointSpy, never);
+
+      expect(() => Impossible({ x: 1, y: 2 })).toThrow(TypeError);
+      expect(pointSpy).not.toHaveBeenCalled();
+    });
+
+    it('infers a never caster without modifiers', () => {
+      const Impossible = prod(Point, never);
+      const check: Expect<Equal<typeof Impossible, CasterFn<never>>> = true;
+
+      expect(check).toBe(true);
+      expect(Impossible).not.toHaveProperty('optional');
+      expect(Impossible).not.toHaveProperty('nullable');
+      expect(Impossible).not.toHaveProperty('default');
+    });
+
+    it('forbids a struct field when used as its caster', () => {
+      const Shape = struct({ x: prod(Point, never), y: number });
+      const result = Shape({ y: 1 });
+
+      expect(result).toEqual({ y: 1 });
+      expect(result).not.toHaveProperty('x');
+      expect(() => Shape({ x: 1, y: 2 })).toThrow(TypeError);
+      expect(() => Shape({ x: undefined, y: 2 })).toThrow(TypeError);
+    });
   });
 
   describe('Caster Interface', () => {
