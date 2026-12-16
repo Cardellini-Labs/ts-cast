@@ -74,11 +74,13 @@ export type TupleSchema<T extends Tuple> = {
 };
 
 type OptionalFields<T> = {
-  [field in keyof T]: undefined extends T[field] ? field : never
+  [field in keyof T]: [T[field]] extends [never] ? field :
+    undefined extends T[field] ? field : never
 }[keyof T];
 
 type RequiredFields<T> = {
-  [field in keyof T]: undefined extends T[field] ? never : field
+  [field in keyof T]: [T[field]] extends [never] ? never :
+    undefined extends T[field] ? never : field
 }[keyof T];
 
 type Resolve<T> = {

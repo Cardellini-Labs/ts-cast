@@ -56,6 +56,29 @@
 
 ### `undef`
 
+<a name="3-4-never"></a>
+
+### `never`
+
+Always reports a type error when called. Its return type is TypeScript's `never`.
+It has no caster modifiers such as `.optional`, `.nullable`, `.default`, or `.map`.
+
+In a `struct` schema, `never` forbids a field: the field must be absent, and it is
+omitted from the result. A present field fails even if its value is `undefined`
+or `null`, including inherited fields. The same restriction applies to `.partial`.
+The inferred result type marks the field as optional with type `never`.
+
+```ts
+import { never, string, struct } from 'ts-cast';
+
+const Person = struct({ name: string, password: never });
+
+Person({ name: 'John' }); // { name: 'John' }
+Person({ name: 'John', password: undefined }); // throws TypeError
+Person.partial({ password: null }); // throws TypeError
+never(undefined); // throws TypeError
+```
+
 <a name="4-complex"></a>
 
 ## 4. Complex Type Casters

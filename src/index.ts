@@ -8,6 +8,7 @@ export { boolean } from './types/boolean';
 export { nil } from './types/nil';
 export { any } from './types/any';
 export { undef } from './types/undef';
+export { never } from './types/never';
 export { ref } from './types/ref';
 export { value } from './types/value';
 export { values } from './types/values';

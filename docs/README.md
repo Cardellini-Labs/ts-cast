@@ -27,6 +27,7 @@ Runtime type checking for TypeScript and JavaScript projects.
    1. [any](./2-types.md#3-1-any)
    2. [nil](./2-types.md#3-2-nil)
    3. [undef](./2-types.md#3-3-undef)
+   4. [never](./2-types.md#3-4-never)
 
 5. [Complex Type Casters](./2-types.md#4-complex)
    1. [array](./2-types.md#4-1-array)

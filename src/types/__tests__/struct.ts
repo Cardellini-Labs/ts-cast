@@ -1,5 +1,5 @@
 import { Expect, Equal } from '@type-challenges/utils';
-import { struct } from '../..';
+import { never, struct } from '../..';
 import { array } from '../array';
 import { integer } from '../integer';
 import { string } from '../string';
@@ -258,6 +258,25 @@ describe('struct', () => {
       expect(
         () => Person(value),
       ).toThrow(TypeError);
+    });
+  });
+
+  describe('::never fields', () => {
+    const Y = struct({ x: never, y: integer });
+
+    it('accepts an absent never field and omits it from the result', () => {
+      const result = Y({ y: 1 });
+
+      expect(result).toEqual({ y: 1 });
+      expect(result).not.toHaveProperty('x');
+    });
+
+    it.each([
+      [1],
+      [undefined],
+      [null],
+    ])('throws a TypeError when the never field is present with value %s', x => {
+      expect(() => Y({ x, y: 2 })).toThrow(TypeError);
     });
   });
 

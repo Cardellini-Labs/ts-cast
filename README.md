@@ -107,6 +107,7 @@ console.dir(book, { depth: null });
 | `boolean` |  `boolean`  |
 |   `nil`   |   `null`    |
 |  `undef`  | `undefined` |
+|  `never`  |   `never`   |
 
 **Example**:
 
